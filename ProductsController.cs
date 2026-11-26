@@ -7,6 +7,19 @@ namespace Laboratorio14A;
 [Route("api/products")]
 public class ProductsController(LabContext db) : ControllerBase
 {
+    [HttpGet]
+    public async Task<IActionResult> Search([FromQuery] string q, CancellationToken cancellationToken)
+    {
+        var term = LabContext.SearchText(q);
+        if (term.Length == 0) return BadRequest("Indica el nombre del producto.");
+
+        var products = await db.Products.AsNoTracking()
+            .Where(product => LabContext.SearchText(product.Name).Contains(term))
+            .OrderBy(product => product.Name).ThenBy(product => product.Id)
+            .ToListAsync(cancellationToken);
+        return Ok(products);
+    }
+
     [HttpPost]
     public async Task<IActionResult> Insert(ProductRequest request)
     {

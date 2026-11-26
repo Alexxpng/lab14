@@ -10,6 +10,13 @@ Abre `Laboratorio14A.http` en Visual Studio y ejecuta las solicitudes en orden s
 
 ## Operaciones
 
+Busca por texto con los siguientes endpoints. Admiten coincidencias parciales e ignoran mayúsculas y tildes, conservando la distinción entre `n` y `ñ`.
+
+- `GET /api/invoices?q=ana%20perez` busca por nombre, apellido, documento o número de factura. Devuelve el número y el cliente de cada coincidencia.
+- `GET /api/customers?q=perez` busca por nombre, apellido o documento. El documento permite distinguir clientes con el mismo nombre.
+- `GET /api/products?q=cuaderno` busca por nombre y devuelve también el precio.
+- `GET /api/invoices/1/details` usa el ID devuelto por la búsqueda y muestra los nombres de los productos de esa factura.
+
 | Método | Ruta | Cuerpo JSON |
 | --- | --- | --- |
 | POST | /api/products | name, price |

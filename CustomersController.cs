@@ -7,6 +7,22 @@ namespace Laboratorio14A;
 [Route("api/customers")]
 public class CustomersController(LabContext db) : ControllerBase
 {
+    [HttpGet]
+    public async Task<IActionResult> Search([FromQuery] string q, CancellationToken cancellationToken)
+    {
+        var term = LabContext.SearchText(q);
+        if (term.Length == 0) return BadRequest("Indica un nombre, apellido o número de documento.");
+
+        var customers = await db.Customers.AsNoTracking()
+            .Where(customer => LabContext.SearchText(customer.FirstName + " " + customer.LastName).Contains(term)
+                || LabContext.SearchText(customer.DocumentNumber).Contains(term))
+            .OrderBy(customer => customer.LastName).ThenBy(customer => customer.FirstName)
+            .ThenBy(customer => customer.Id)
+            .Select(customer => new { customer.Id, customer.FirstName, customer.LastName, customer.DocumentNumber })
+            .ToListAsync(cancellationToken);
+        return Ok(customers);
+    }
+
     [HttpPost]
     public async Task<IActionResult> Insert(CustomerRequest request)
     {
