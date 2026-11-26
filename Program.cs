@@ -17,7 +17,10 @@ await using (var scope = app.Services.CreateAsyncScope())
 
 app.MapGet("/", () => "Laboratorio 14A — API de productos, clientes y facturas");
 if (app.Environment.IsDevelopment())
+{
     app.MapOpenApi();
+    app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/v1.json", "Laboratorio 14A v1"));
+}
 app.MapControllers();
 
 app.Run();

@@ -13,6 +13,8 @@ API REST con controladores de ASP.NET Core MVC, Entity Framework Core y SQLite. 
 
 La aplicación usa MVC para exponer la API. Las respuestas se devuelven como JSON. En desarrollo, el documento OpenAPI está disponible en `/openapi/v1.json`.
 
+Swagger UI se abre al ejecutar el proyecto desde Visual Studio. Con el perfil `http` está disponible en `http://localhost:5257/swagger`. Elige una operación y usa **Try it out** para enviar una solicitud a la API.
+
 La primera migración crea el esquema en una base nueva y registra el mismo esquema en las bases SQLite que haya creado la versión anterior del laboratorio.
 
 ## Ejecutar
