@@ -1,6 +1,19 @@
 # Laboratorio 14A Code First
 
-API REST con ASP.NET Core, Entity Framework Core y SQLite. El modelo C# crea las tablas Customers, Products, Invoices y Details con las claves del diagrama al iniciar la aplicación.
+API REST con controladores de ASP.NET Core MVC, Entity Framework Core y SQLite. Al iniciar, la aplicación aplica las migraciones al esquema de Customers, Products, Invoices y Details.
+
+## Estructura
+
+- `Controllers/` contiene las rutas HTTP y las operaciones de clientes, productos y facturas.
+- `Models/` contiene las cuatro entidades de la base de datos.
+- `DTO/Request/` contiene los contratos de entrada y `DTO/Response/` los contratos de consulta.
+- `Data/` contiene el contexto `LabContext` y la configuración de relaciones.
+- `Migrations/` contiene la migración inicial y la instantánea del modelo de Entity Framework Core.
+- `Properties/` contiene los perfiles de ejecución de Visual Studio.
+
+La aplicación usa MVC para exponer la API. Las respuestas se devuelven como JSON. En desarrollo, el documento OpenAPI está disponible en `/openapi/v1.json`.
+
+La primera migración crea el esquema en una base nueva y registra el mismo esquema en las bases SQLite que haya creado la versión anterior del laboratorio.
 
 ## Ejecutar
 

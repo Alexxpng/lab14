@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace Laboratorio14A;
+namespace Laboratorio14A.DTO.Request;
 
 public record IdRequest([Range(1, int.MaxValue)] int Id);
 public record ProductRequest([Required, StringLength(45)] string Name,

@@ -1,3 +1,5 @@
+using Laboratorio14A.DTO.Request;
+using Laboratorio14A.DTO.Response;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -18,7 +20,8 @@ public class CustomersController(LabContext db) : ControllerBase
                 || LabContext.SearchText(customer.DocumentNumber).Contains(term))
             .OrderBy(customer => customer.LastName).ThenBy(customer => customer.FirstName)
             .ThenBy(customer => customer.Id)
-            .Select(customer => new { customer.Id, customer.FirstName, customer.LastName, customer.DocumentNumber })
+            .Select(customer => new CustomerSearchResponse(customer.Id, customer.FirstName,
+                customer.LastName, customer.DocumentNumber))
             .ToListAsync(cancellationToken);
         return Ok(customers);
     }

@@ -1,3 +1,5 @@
+using Laboratorio14A.DTO.Request;
+using Laboratorio14A.DTO.Response;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -20,14 +22,9 @@ public class InvoicesController(LabContext db) : ControllerBase
                 || LabContext.SearchText(customer.DocumentNumber).Contains(term)
                 || LabContext.SearchText(invoice.InvoiceNumber).Contains(term)
             orderby invoice.Date descending, invoice.Id descending
-            select new
-            {
-                invoice.Id,
-                invoice.InvoiceNumber,
-                invoice.Date,
-                invoice.Total,
-                Customer = new { customer.Id, customer.FirstName, customer.LastName, customer.DocumentNumber }
-            }).ToListAsync(cancellationToken);
+            select new InvoiceSearchResponse(invoice.Id, invoice.InvoiceNumber, invoice.Date, invoice.Total,
+                new CustomerSearchResponse(customer.Id, customer.FirstName, customer.LastName, customer.DocumentNumber))
+            ).ToListAsync(cancellationToken);
         return Ok(invoices);
     }
 
@@ -42,7 +39,8 @@ public class InvoicesController(LabContext db) : ControllerBase
             join product in db.Products.AsNoTracking() on detail.IdProduct equals product.Id
             where detail.IdInvoice == id
             orderby detail.Id
-            select new { detail.Id, detail.IdProduct, ProductName = product.Name, detail.Amount, detail.Price, detail.SubTotal }
+            select new InvoiceDetailResponse(detail.Id, detail.IdProduct, product.Name, detail.Amount,
+                detail.Price, detail.SubTotal)
         ).ToListAsync(cancellationToken);
         return Ok(details);
     }

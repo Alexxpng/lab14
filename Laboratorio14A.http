@@ -1,20 +1,5 @@
 @host = http://localhost:5257
 
-### Buscar facturas por cliente (después de crear los datos de ejemplo)
-GET {{host}}/api/invoices?q=ana%20perez
-
-### Buscar por número de factura
-GET {{host}}/api/invoices?q=F001-0001
-
-### Consultar los detalles de la factura encontrada
-GET {{host}}/api/invoices/1/details
-
-### Buscar clientes por apellido
-GET {{host}}/api/customers?q=perez
-
-### Buscar productos por nombre
-GET {{host}}/api/products?q=cuaderno
-
 ### Crear cliente
 POST {{host}}/api/customers
 Content-Type: application/json
@@ -149,3 +134,18 @@ Content-Type: application/json
 {
   "id": 2
 }
+
+### Buscar facturas por cliente
+GET {{host}}/api/invoices?q=ana%20perez
+
+### Buscar por número de factura
+GET {{host}}/api/invoices?q=F001-0001
+
+### Consultar los detalles de la factura encontrada
+GET {{host}}/api/invoices/1/details
+
+### Buscar clientes por apellido
+GET {{host}}/api/customers?q=perez
+
+### Buscar productos por nombre
+GET {{host}}/api/products?q=cuaderno
