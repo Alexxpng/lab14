@@ -1,0 +1,136 @@
+@host = http://localhost:5257
+
+### Crear cliente
+POST {{host}}/api/customers
+Content-Type: application/json
+
+{
+  "firstName": "Ana",
+  "lastName": "Pérez",
+  "documentNumber": "12345678"
+}
+
+### Actualizar documento y correo
+PATCH {{host}}/api/customers/document
+Content-Type: application/json
+
+{
+  "id": 1,
+  "documentNumber": "87654321",
+  "email": "ana@example.com"
+}
+
+### Crear producto
+POST {{host}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Cuaderno",
+  "price": 12.5
+}
+
+### Actualizar precio
+PATCH {{host}}/api/products/price
+Content-Type: application/json
+
+{
+  "id": 1,
+  "precio": 15,
+  "lastName": "Pérez"
+}
+
+### Crear factura
+POST {{host}}/api/invoices
+Content-Type: application/json
+
+{
+  "idCustomer": 1,
+  "date": "2026-11-26T10:00:00",
+  "invoiceNumber": "F001-0001",
+  "total": 30
+}
+
+### Crear facturas por cliente
+POST {{host}}/api/invoices/batch
+Content-Type: application/json
+
+{
+  "idCliente": 1,
+  "invoices": [
+    {
+      "date": "2026-11-26T10:10:00",
+      "invoiceNumber": "F001-0002",
+      "total": 15
+    }
+  ]
+}
+
+### Registrar detalles de factura
+POST {{host}}/api/invoices/details
+Content-Type: application/json
+
+{
+  "idInvoice": 1,
+  "details": [
+    {
+      "idProduct": 1,
+      "amount": 2,
+      "price": 15,
+      "subTotal": 30
+    }
+  ]
+}
+
+### Crear producto para eliminar
+POST {{host}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Lápiz",
+  "price": 2
+}
+
+### Eliminar un producto
+DELETE {{host}}/api/products
+Content-Type: application/json
+
+{
+  "id": 2
+}
+
+### Crear otro producto para eliminar
+POST {{host}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Lapicero",
+  "price": 3
+}
+
+### Eliminar lista de productos
+DELETE {{host}}/api/products/batch
+Content-Type: application/json
+
+[
+  {
+    "id": 3
+  }
+]
+
+### Crear un cliente para eliminar
+POST {{host}}/api/customers
+Content-Type: application/json
+
+{
+  "firstName": "Luis",
+  "lastName": "Díaz",
+  "documentNumber": "11223344"
+}
+
+### Eliminar un cliente
+DELETE {{host}}/api/customers
+Content-Type: application/json
+
+{
+  "id": 2
+}
